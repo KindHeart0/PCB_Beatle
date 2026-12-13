@@ -1,19 +1,31 @@
-# Hardware design notes
+# Hardware Documentation
 
-## Scope
-This document describes the KiCad hardware design, not measured electrical performance.
+This document summarizes the supplied KiCad design and project information; it does not provide electrical analysis or measured performance.
 
-## Microcontroller and interfaces
-The STM32F446RETx is paired with an 8 MHz crystal and SWD debug access. Two ATA6561 transceivers provide CAN physical interfaces. The design includes two 120-ohm resistors and a USB Type-A connector.
+## Project
 
-## Power
-The AP64502QSP-13 buck converter, AZ1117CH-3.3TRG1 regulator and MIC2005A-1YM5-TR power switch are present in the layout. Input limits, current budgets and thermal margins have not been independently validated.
+- Application: Control board for the Beatle demonstration robot
+- Organization: TomiRobo, University of Toyama
+- Development period: Late October 2026
+- Status: Functional testing reported complete
+- PCB manufacturing support: JLCPCB
 
-## PCB
-Two copper layers, nominal thickness 1.6 mm, four M3 mounting holes. The board was designed in KiCad 10.
+## Hardware
+
+| Subsystem | Component or interface |
+|---|---|
+| Microcontroller | STM32F446RETx |
+| External crystal | 8 MHz |
+| CAN | 2 × ATA6561 transceivers |
+| DC-DC converter | AP64502QSP-13 |
+| 3.3 V regulator | AZ1117CH-3.3TRG1 |
+| Power switch | MIC2005A-1YM5-TR |
+| USB | USB Type-A |
+| Debugging | SWD |
+| External interfaces | PWM and I2C |
+
+The PCB design specifies two copper layers and a nominal thickness of 1.6 mm. Existing project notes record two 120-ohm resistors, decoupling capacitors, and four mounting holes. The supplied files use the KiCad 10 file format.
 
 ## Verification
-Functional testing was reported complete. Detailed test conditions, waveforms and measurements are not available in this documentation.
 
-## Suggested future records
-Supply voltage and ripple, CAN communication tests, USB operation, firmware revision, and photographs of the assembled board.
+Functional testing is reported complete. Detailed test conditions, waveforms, and quantitative measurements are not documented.

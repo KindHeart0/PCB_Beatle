@@ -1,41 +1,66 @@
 # Beatle PCB
 
-Custom control board for the Beatle demonstration robot, developed at TomiRobo, University of Toyama, in late October 2026.
+## 1. Overview
 
-**Status: Functional testing completed.**
+The Beatle PCB is a control board for the Beatle demonstration robot, developed by TomiRobo at the University of Toyama in late October 2026.
 
-## Hardware specifications
+The official [TomiRobo technical article](https://sites.google.com/view/tomirobo/activity/tech-blog/jlcpcb%E6%93%8D%E7%B8%A6%E4%BD%93%E9%A8%93%E7%94%A8%E6%A9%9F%E4%BD%93%E3%81%B3%E3%83%BC%E3%81%A8%E3%82%8B%E3%81%AE%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88%E5%9F%BA%E6%9D%BF) includes project photographs and background.
 
-| Subsystem | Component / specification |
+## 2. PCB Overview
+
+No approved local PCB photograph is included in this repository. Refer to the technical article above for photographs.
+
+## 3. Hardware Specifications
+
+| Subsystem | Component or interface |
 |---|---|
-| MCU | STM32F446RETx |
+| Microcontroller | STM32F446RETx |
 | External crystal | 8 MHz |
-| CAN | 2 × ATA6561 |
-| Buck converter | AP64502QSP-13 |
+| CAN | 2 × ATA6561 transceivers |
+| DC-DC converter | AP64502QSP-13 |
 | 3.3 V regulator | AZ1117CH-3.3TRG1 |
 | Power switch | MIC2005A-1YM5-TR |
-| USB connector | USB Type-A |
-| Debug | SWD |
-| PCB | 2 copper layers, 1.6 mm |
+| USB | USB Type-A |
+| Debugging | SWD |
+| External interfaces | PWM and I2C |
+| PCB stack-up | 2 copper layers, 1.6 mm nominal thickness |
 | CAD | KiCad 10 |
 
-## Architecture
+## 4. Development Status
 
-The board integrates an STM32 microcontroller, two CAN transceivers, power conversion, a USB interface and external connectors. The design includes CAN termination resistors, decoupling capacitors and four mounting holes.
+Functional testing is reported complete. Detailed test conditions, quantitative results, and firmware are not documented here.
 
-## Design documentation
+## 5. Repository Structure
 
-- [Hardware specifications and design notes](docs/hardware.md)
-- [TomiRobo technical blog and board photographs](https://sites.google.com/view/tomirobo/activity/tech-blog/jlcpcb%E6%93%8D%E7%B8%A6%E4%BD%93%E9%A8%93%E7%94%A8%E6%A9%9F%E4%BD%93%E3%81%B3%E3%83%BC%E3%81%A8%E3%82%8B%E3%81%AE%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88%E5%9F%BA%E6%9D%BF)
+```text
+.
+├── README.md
+├── .gitignore
+├── hardware/
+│   ├── beatle.kicad_pro
+│   ├── beatle.kicad_sch
+│   └── beatle.kicad_pcb
+└── docs/
+    ├── hardware.md
+    └── schematic.pdf
+```
 
-## Validation
+## 6. Schematic
 
-Functional operation has been confirmed by the developer. Quantitative test results and firmware are not documented here.
+- [KiCad project](hardware/beatle.kicad_pro)
+- [KiCad schematic](hardware/beatle.kicad_sch)
+- [KiCad PCB layout](hardware/beatle.kicad_pcb)
+- [Schematic PDF](docs/schematic.pdf)
 
-## Acknowledgements
+## 7. Technical Documentation
 
-PCB manufacturing support was provided by JLCPCB. Developed as part of TomiRobo.
+- [Hardware documentation](docs/hardware.md)
+- [TomiRobo technical article](https://sites.google.com/view/tomirobo/activity/tech-blog/jlcpcb%E6%93%8D%E7%B8%A6%E4%BD%93%E9%A8%93%E7%94%A8%E6%A9%9F%E4%BD%93%E3%81%B3%E3%83%BC%E3%81%A8%E3%82%8B%E3%81%AE%E3%83%97%E3%83%AA%E3%83%B3%E3%83%88%E5%9F%BA%E6%9D%BF)
 
-## License
+## 8. Acknowledgements
+
+PCB manufacturing support was provided by JLCPCB. This project was developed as part of TomiRobo at the University of Toyama.
+
+## 9. License
 
 No open-source license has been specified.
